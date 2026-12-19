@@ -6,6 +6,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # These values are public by design (NEXT_PUBLIC_* is bundled into the
+  # browser; the Firebase project id is in .firebaserc). Real secrets
+  # (FIREBASE_PRIVATE_KEY, LIVEKIT_API_SECRET, CRON_SECRET) are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "FIREBASE_PROJECT_ID,NEXT_PUBLIC_FIREBASE_PROJECT_ID,NEXT_PUBLIC_FIREBASE_API_KEY,NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,NEXT_PUBLIC_FIREBASE_APP_ID,NEXT_PUBLIC_LIVEKIT_URL"
 
 [functions]
   directory = "netlify/functions"
